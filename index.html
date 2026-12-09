@@ -32,11 +32,21 @@ td,th{font-size:15px;padding:11px}.check{font-size:16px}
  .qtitle{font-size:17px}.option{font-size:16px}
 }
 
+
+/* Focus mode for assessments */
+body.focus-mode .sidebar{transform:translateX(-100%);transition:transform .22s ease}
+body.focus-mode.menu-open .sidebar{transform:translateX(0);box-shadow:10px 0 30px #17255433}
+body.focus-mode .main{margin-left:0;transition:margin-left .22s ease}
+body.focus-mode .content{max-width:1440px}
+.sidebar,.main{transition:transform .22s ease,margin-left .22s ease}
+.menu-toggle{border:1px solid var(--line);background:white;color:var(--ink);border-radius:9px;padding:7px 11px;font-weight:700;margin-right:12px}
+.top-left{display:flex;align-items:center;min-width:0}
+
 </style></head>
 <body>
 <aside class="sidebar"><div class="brand"><div class="logo">E8</div><div><b>ENGLISH LEARNING</b><small>FINAL REVIEW · 2026–2027</small></div></div><div class="navlabel">LEARNING SPACE</div><nav class="nav">
 <button class="active" data-page="home"><span class="ico">⌂</span><span>Tổng quan</span></button><button data-page="theory"><span class="ico">▤</span><span>Lý thuyết</span></button><button data-page="practice"><span class="ico">✎</span><span>Practice</span></button><button data-page="writing"><span class="ico">▧</span><span>Writing</span></button><button data-page="speaking"><span class="ico">◉</span><span>Speaking</span></button><button data-page="progress"><span class="ico">▥</span><span>My progress</span></button></nav><div class="sidefoot">GLOBAL SUCCESS<br>GRADE 8 · SEMESTER I</div></aside>
-<main class="main"><header class="top"><div class="crumb">Learning space / <b id="crumb">Tổng quan</b></div><div class="user"><div class="avatar">8</div><span>Học sinh lớp 8</span></div></header><div class="content">
+<main class="main"><header class="top"><div class="top-left"><button class="menu-toggle" type="button" onclick="toggleMenu()">☰ Menu</button><div class="crumb">Learning space / <b id="crumb">Tổng quan</b></div></div><div class="user"><div class="avatar">8</div><span>Học sinh lớp 8</span></div></header><div class="content">
 <section class="page active" id="home"><div class="hero"><span class="chip">GLOBAL SUCCESS · GRADE 8</span><h1>Ôn tập cuối học kỳ I</h1><p>Hệ thống ôn tập theo đúng đề cương: giữ nguyên yêu cầu, bài đọc, câu hỏi và lựa chọn trong phần Practice; có phản hồi đáp án cho phần Writing.</p></div>
 <div class="stats"><div class="stat"><small>Chủ đề từ vựng</small><strong>6</strong><small>Units 1–6</small></div><div class="stat"><small>Điểm ngữ pháp</small><strong>10</strong><small>Grammar points</small></div><div class="stat"><small>Practice</small><strong>28</strong><small>Questions 1–28</small></div><div class="stat"><small>Writing</small><strong>9</strong><small>Sentence transformations</small></div></div>
 <div class="sectionhead"><h2>Lộ trình ôn tập</h2><p class="muted">Chọn một nội dung để bắt đầu.</p></div><div class="grid3"><div class="tile" onclick="go('theory')"><span class="tag">01 · THEORY</span><h3>📘 Lý thuyết</h3><p>Vocabulary và 10 điểm Grammar.</p></div><div class="tile" onclick="go('practice')"><span class="tag">02 · PRACTICE</span><h3>✍️ Bài tập theo đề cương</h3><p>Giữ nguyên hướng dẫn, bài đọc và câu hỏi.</p></div><div class="tile" onclick="go('writing')"><span class="tag">03 · WRITING</span><h3>📝 Viết và kiểm tra đáp án</h3><p>Nhập câu trả lời, xem đúng/sai và đáp án gợi ý.</p></div><div class="tile" onclick="go('speaking')"><span class="tag">04 · SPEAKING</span><h3>🎤 Speaking revision</h3><p>Giữ nội dung mẫu trong đề cương.</p></div><div class="tile" onclick="go('progress')"><span class="tag">YOUR PLAN</span><h3>📈 My progress</h3><p>Theo dõi phần đã hoàn thành.</p></div></div>
@@ -55,7 +65,7 @@ td,th{font-size:15px;padding:11px}.check{font-size:16px}
 <h4>9. Future simple</h4><div class="formula">S + will + V + … / S + won’t + V + … / Will + S + V + …?</div>
 <h4>10. First conditional</h4><div class="formula">Main clause: S + will + V …<br>If clause: If + S + V …</div><p>Note: Unless = If… not: Nếu không.</p><p>Example: If you are not in a hurry, you will be late for school.<br>Unless you are in a hurry, you will be late for school.</p></div></section>
 
-<section class="page" id="practice"><div class="eyebrow">B. PRACTICE · Original question set</div><h1>Practice</h1><p class="muted">Giữ nguyên nội dung câu hỏi, yêu cầu, bài đọc và các phương án theo đề cương. Chọn đáp án để làm bài.</p><div class="toolbar"><input id="qfilter" class="search" placeholder="Tìm câu hỏi..." oninput="filterQ()"><button class="btn light" onclick="resetQ()">Làm lại</button><button class="btn" onclick="gradeQ()">Chấm bài</button></div><div class="card" id="quiz"></div><div id="quizscore"></div></section>
+<section class="page" id="practice"><div class="eyebrow">B. PRACTICE · Original question set</div><h1>Practice</h1><p class="muted">Giữ nguyên nội dung câu hỏi, yêu cầu, bài đọc và các phương án theo đề cương. Chọn đáp án để làm bài.</p><div class="toolbar"><input id="qfilter" class="search" placeholder="Tìm câu hỏi..." oninput="filterQ()"><button class="btn light" onclick="resetQ()">Làm lại</button><button class="btn" onclick="gradeQ()">Tổng kết điểm</button></div><div class="card" id="quiz"></div><div id="quizscore"></div></section>
 
 <section class="page" id="writing"><div class="eyebrow">B. PRACTICE · Written exercises</div><h1>Writing practice</h1><p class="muted">Nhập câu trả lời. Hệ thống đối chiếu với đáp án gợi ý và chấp nhận một số cách diễn đạt tương đương.</p><div class="lesson"><h3>II/ Complete the second sentence so that it has a similar meaning to the first sentence.</h3><div id="rewrite"></div><button class="btn" onclick="checkWriting()">Check my answers</button><div id="writingResult"></div></div>
 <div class="lesson"><h3>III/ Write a paragraph of about 80-100 words about a normal family event that you take part in</h3><p>+ What is the name of the event?<br>+ Where and when does it happen?<br>+ Who joins with you?<br>+ What do you often do at that event?<br>+ Do you like it or not? Why or why not?</p><textarea id="para" oninput="countWords()" placeholder="Write your paragraph here..."></textarea><div class="foot" id="words">0 words</div><h4>Self-check rubric</h4><label class="check"><input type="checkbox"> I wrote about a normal family event.</label><label class="check"><input type="checkbox"> I mentioned where and when it happens.</label><label class="check"><input type="checkbox"> I mentioned who joins me.</label><label class="check"><input type="checkbox"> I described activities at the event.</label><label class="check"><input type="checkbox"> I explained whether I like it and why.</label><label class="check"><input type="checkbox"> I checked grammar, spelling and punctuation.</label><div class="prompt"><b>Sample paragraph (tham khảo do hệ thống biên soạn, không phải đáp án có sẵn trong đề cương):</b><p>My family has a special dinner on the last Sunday of every month. It takes place at my grandparents’ house, and all family members try to join. We usually help prepare the food, cook traditional dishes and talk about our work and studies. After dinner, the children often play games while the adults share stories. I really enjoy this event because it gives us a chance to meet, relax and understand one another better. It is a meaningful family tradition.</p></div><p class="foot">Bài đoạn văn là bài viết mở nên hệ thống không đánh dấu đúng/sai tuyệt đối. Học sinh dùng checklist và đoạn văn tham khảo để tự rà soát.</p></div></section>
@@ -95,12 +105,43 @@ const qs=[
 {g:"Put the sentences (a-c) in the correct order to complete a logical text.",n:27,q:"Playing sport brings many positive effects to the physical and mental development of teenagers.<br>a. Finally, it helps them develop team spirit and communication skills.<br>b. Firstly, playing sports helps teenagers stay healthy and fit.<br>c. Secondly, it is a great way for them to reduce stress after school.",o:["b-a-c","c- b-a","b-c-a","a-b-c"],a:2},
 {n:28,q:"The stilt house is a traditional and popular home for many ethnic minority groups in Viet Nam.<br>a. Finally, the space underneath is often used to keep farm tools or domestic animals.<br>b. Firstly, it is built on high posts to protect people from floods and wild animals.<br>c. Secondly, living in a stilt house helps them stay cool during hot summer days.",o:["b-a-c","c-b-a","b-c-a","a-b-c"],a:2}
 ];
-let picks={},marked=false;
-function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));let names={home:'Tổng quan',theory:'Lý thuyết',practice:'Practice',writing:'Writing',speaking:'Speaking',progress:'My progress'};document.getElementById('crumb').textContent=names[id];if(id==='progress')renderProgress();window.scrollTo(0,0)}
+let picks={};
+function go(id){
+ document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));
+ document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+ let names={home:'Tổng quan',theory:'Lý thuyết',practice:'Practice',writing:'Writing',speaking:'Speaking',progress:'My progress'};
+ document.getElementById('crumb').textContent=names[id];
+ document.body.classList.toggle('focus-mode',id==='practice'||id==='writing');
+ document.body.classList.remove('menu-open');
+ if(id==='progress')renderProgress();
+ window.scrollTo(0,0)
+}
+function toggleMenu(){document.body.classList.toggle('menu-open')}
+
 document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>go(b.dataset.page));
-function renderQ(){let root=document.getElementById('quiz');root.innerHTML='';let last='';qs.forEach((q,i)=>{let s='';if(q.g&&q.g!==last){s+=`<div class="callout" style="margin:15px 0"><b>${q.g}</b></div>`;last=q.g}if(q.passage)s+=`<div class="passage">${q.passage}</div>`;s+=`<div class="question" data-search="${(q.q+' '+q.o.join(' ')+(q.passage||'')).toLowerCase().replace(/"/g,'&quot;')}"><div class="qtitle">Question ${q.n}. ${q.q}</div><div class="options">${q.o.map((o,j)=>`<button class="option ${picks[i]===j?'selected':''}" data-i="${i}" data-j="${j}">${'ABCD'[j]}. ${o}</button>`).join('')}</div><div class="feedback" id="qfb${i}"></div></div>`;root.insertAdjacentHTML('beforeend',s)});root.querySelectorAll('.option').forEach(b=>b.onclick=()=>{if(marked)return;picks[+b.dataset.i]=+b.dataset.j;renderQ()})}
-function gradeQ(){marked=true;let score=0;qs.forEach((q,i)=>{let fb=document.getElementById('qfb'+i);document.querySelectorAll(`[data-i="${i}"]`).forEach((b,j)=>{if(j===q.a)b.classList.add('correct');if(picks[i]===j&&j!==q.a)b.classList.add('wrong')});if(picks[i]===q.a)score++;fb.textContent=picks[i]===undefined?'Chưa trả lời.':picks[i]===q.a?'Correct!':'Incorrect. Correct answer: '+ 'ABCD'[q.a]+'. '+q.o[q.a];fb.className='feedback '+(picks[i]===q.a?'ok':'bad')});document.getElementById('quizscore').innerHTML=`<div class="result"><b>Score: ${score}/28 (${Math.round(score/28*100)}%).</b></div>`}
-function resetQ(){picks={};marked=false;document.getElementById('quizscore').innerHTML='';renderQ();document.getElementById('qfilter').value=''}
+function updateQuizScore(){
+ let answered=Object.keys(picks).length,score=qs.reduce((n,q,i)=>n+(picks[i]===q.a?1:0),0);
+ document.getElementById('quizscore').innerHTML=answered?`<div class="result"><b>Đã làm: ${answered}/28 · Đúng: ${score} · Tạm tính: ${Math.round(score/28*100)}%</b></div>`:'';
+}
+function renderQ(){
+ let root=document.getElementById('quiz');root.innerHTML='';let last='';
+ qs.forEach((q,i)=>{
+  let s='';
+  if(q.g&&q.g!==last){s+=`<div class="callout" style="margin:15px 0"><b>${q.g}</b></div>`;last=q.g}
+  if(q.passage)s+=`<div class="passage">${q.passage}</div>`;
+  s+=`<div class="question" data-search="${(q.q+' '+q.o.join(' ')+(q.passage||'')).toLowerCase().replace(/"/g,'&quot;')}"><div class="qtitle">Question ${q.n}. ${q.q}</div><div class="options">${q.o.map((o,j)=>`<button class="option ${picks[i]===j?'selected':''} ${picks[i]!==undefined&&j===q.a?'correct':''} ${picks[i]===j&&j!==q.a?'wrong':''}" data-i="${i}" data-j="${j}">${'ABCD'[j]}. ${o}</button>`).join('')}</div><div class="feedback ${picks[i]===undefined?'':picks[i]===q.a?'ok':'bad'}" id="qfb${i}">${picks[i]===undefined?'':picks[i]===q.a?'✓ Correct!':'✗ Incorrect. Correct answer: '+ 'ABCD'[q.a]+'. '+q.o[q.a]}</div></div>`;
+  root.insertAdjacentHTML('beforeend',s)
+ });
+ root.querySelectorAll('.option').forEach(b=>b.onclick=()=>{
+  picks[+b.dataset.i]=+b.dataset.j;renderQ();filterQ();updateQuizScore();
+ });
+ updateQuizScore();
+}
+function gradeQ(){
+ let score=qs.reduce((n,q,i)=>n+(picks[i]===q.a?1:0),0);
+ document.getElementById('quizscore').innerHTML=`<div class="result"><b>Score: ${score}/28 (${Math.round(score/28*100)}%). Đã trả lời ${Object.keys(picks).length}/28 câu.</b></div>`;
+}
+function resetQ(){picks={};document.getElementById('quizscore').innerHTML='';renderQ();document.getElementById('qfilter').value=''}
 function filterQ(){let v=document.getElementById('qfilter').value.toLowerCase();document.querySelectorAll('#quiz .question').forEach(x=>x.style.display=x.dataset.search.includes(v)?'':'none')}
 const rewrites=[
 {q:"Question 29. How many ethnic minority groups are there in Viet Nam?",prompt:"→How many ethnic minority groups_______________________________________________?",answers:["how many ethnic minority groups does viet nam have","how many ethnic minority groups are there in viet nam"],show:"How many ethnic minority groups does Viet Nam have?"},
@@ -114,8 +155,21 @@ const rewrites=[
 {q:"Question 37. It is a good idea for you to take off your shoes before entering a Japanese house.",prompt:"→ You ____________________________________________________________.",answers:["you should take off your shoes before entering a japanese house","you ought to take off your shoes before entering a japanese house"],show:"You should take off your shoes before entering a Japanese house."}
 ];
 function norm(s){return s.toLowerCase().replace(/[’‘]/g,"'").replace(/[.,!?]/g,"").replace(/\s+/g," ").trim()}
-function renderRewrite(){document.getElementById('rewrite').innerHTML=rewrites.map((r,i)=>`<div class="writing-row"><b>${r.q}</b><div class="prompt">${r.prompt}</div><input id="ans${i}" placeholder="Type your complete sentence here..."><div id="wfb${i}"></div></div>`).join('')}
-function checkWriting(){let good=0;rewrites.forEach((r,i)=>{let val=norm(document.getElementById('ans'+i).value);let ok=r.answers.some(a=>norm(a)===val);if(ok)good++;let fb=document.getElementById('wfb'+i);fb.className='answer-feedback '+(ok?'ok':'bad');fb.innerHTML=(ok?'✓ Correct!':'✗ Not quite. Check the suggested answer:')+'<br><b>Suggested answer:</b> '+r.show});document.getElementById('writingResult').innerHTML=`<div class="result"><b>Writing result: ${good}/9 correct.</b> Hệ thống chấp nhận một số cách viết tương đương đã được cài đặt. Nếu câu đúng về nghĩa nhưng bị báo sai, hãy đối chiếu đáp án gợi ý.</div>`}
+function renderRewrite(){document.getElementById('rewrite').innerHTML=rewrites.map((r,i)=>`<div class="writing-row"><b>${r.q}</b><div class="prompt">${r.prompt}</div><input id="ans${i}" placeholder="Type your complete sentence here..." onblur="this.dataset.checked='1';checkOneWriting(${i})"><div id="wfb${i}"></div></div>`).join('')}
+function checkOneWriting(i){
+ let r=rewrites[i],input=document.getElementById('ans'+i),val=norm(input.value),fb=document.getElementById('wfb'+i);
+ if(!val){fb.className='';fb.innerHTML='';updateWritingScore();return}
+ let ok=r.answers.some(a=>norm(a)===val);
+ fb.className='answer-feedback '+(ok?'ok':'bad');
+ fb.innerHTML=(ok?'✓ Correct!':'✗ Not quite. Check the suggested answer:')+'<br><b>Suggested answer:</b> '+r.show;
+ updateWritingScore();
+}
+function updateWritingScore(){
+ let checked=0,good=0;
+ rewrites.forEach((r,i)=>{let input=document.getElementById('ans'+i);if(input&&input.dataset.checked==='1'){checked++;if(r.answers.some(a=>norm(a)===norm(input.value)))good++}});
+ document.getElementById('writingResult').innerHTML=checked?`<div class="result"><b>Đã kiểm tra: ${checked}/9 · Đúng: ${good}.</b></div>`:'';
+}
+function checkWriting(){rewrites.forEach((r,i)=>{let input=document.getElementById('ans'+i);input.dataset.checked='1';checkOneWriting(i)})}
 function countWords(){let t=document.getElementById('para').value.trim();document.getElementById('words').textContent=(t?t.split(/\s+/).length:0)+' words'}
 const tasks=['Ôn từ vựng Units 1–6','Ôn 10 điểm ngữ pháp','Hoàn thành Practice Questions 1–28','Hoàn thành Writing Questions 29–37','Viết đoạn văn 80–100 words','Ôn Introduction','Ôn Topic 1: Leisure activities','Ôn Topic 2: Favorite social media','Ôn Interview'];
 function renderProgress(){let a=JSON.parse(localStorage.getItem('e8done')||'[]'),p=Math.round(a.length/tasks.length*100);document.getElementById('pct').textContent=p+'% hoàn thành';document.getElementById('bar').style.width=p+'%';document.getElementById('checks').innerHTML=tasks.map((t,i)=>`<label class="check"><input type="checkbox" ${a.includes(i)?'checked':''} onchange="toggleTask(${i},this.checked)">${t}</label>`).join('')}
